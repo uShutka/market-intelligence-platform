@@ -2,9 +2,9 @@ from decimal import Decimal
 
 from sqlalchemy import func, select
 
-from app.db.models import PriceAlert, PriceHistory, Product, Source
-from app.services.collection import CollectionService
-from app.services.normalization import normalize_product_name
+from market_intelligence.database.models import PriceAlert, PriceHistory, Product, RawProductSnapshot, Source
+from market_intelligence.services.price_service import CollectionService
+from market_intelligence.services.normalization import normalize_product_name
 
 
 def test_csv_collection_creates_products_and_price_history(db_session):
@@ -19,6 +19,7 @@ def test_csv_collection_creates_products_and_price_history(db_session):
     assert runs[0].items_collected == 4
     assert db_session.scalar(select(func.count(Product.id))) == 4
     assert db_session.scalar(select(func.count(PriceHistory.id))) == 4
+    assert db_session.scalar(select(func.count(RawProductSnapshot.id))) == 4
 
 
 def test_collection_detects_price_drop_and_out_of_stock(db_session):

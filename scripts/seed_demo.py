@@ -5,10 +5,18 @@ from decimal import Decimal
 
 from sqlalchemy import select
 
-from app.db.models import Base, CollectionRun, PriceAlert, PriceHistory, Product, Source
-from app.db.seed import seed_default_sources
-from app.db.session import SessionLocal, engine
-from app.services.normalization import normalize_product_name
+from market_intelligence.database.models import (
+    Base,
+    CollectionRun,
+    PriceAlert,
+    PriceHistory,
+    Product,
+    RawProductSnapshot,
+    Source,
+)
+from market_intelligence.database.seed import seed_default_sources
+from market_intelligence.database.session import SessionLocal, engine
+from market_intelligence.services.normalization import normalize_product_name
 
 
 BASE_TIME = datetime(2026, 5, 30, 9, 0, tzinfo=timezone.utc)
@@ -134,6 +142,24 @@ def main() -> None:
                         price=Decimal(price),
                         currency="USD",
                         availability=availability,
+                        collected_at=collected_at,
+                    )
+                )
+                db.add(
+                    RawProductSnapshot(
+                        source_id=source.id,
+                        external_id=external_id,
+                        payload={
+                            "external_id": external_id,
+                            "name": name,
+                            "category": category,
+                            "brand": brand,
+                            "price": price,
+                            "currency": "USD",
+                            "availability": availability,
+                            "url": url,
+                        },
+                        validation_status="valid",
                         collected_at=collected_at,
                     )
                 )

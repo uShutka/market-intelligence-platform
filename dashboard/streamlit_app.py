@@ -34,6 +34,8 @@ try:
     drops = as_frame("/analytics/top-price-drops")
     growth = as_frame("/analytics/top-price-growth")
     anomalies = as_frame("/analytics/anomalies")
+    underpriced = as_frame("/analytics/underpriced")
+    overpriced = as_frame("/analytics/overpriced")
     out_of_stock = as_frame("/analytics/out-of-stock-share")
     items_by_day = as_frame("/analytics/items-by-day")
     collection_errors = as_frame("/analytics/collection-errors")
@@ -108,21 +110,29 @@ with overview_tab:
         st.subheader("Anomalous Prices")
         st.dataframe(anomalies, use_container_width=True, hide_index=True)
     with right:
-        st.subheader("Out Of Stock Share")
-        if out_of_stock.empty:
-            st.caption("No availability data collected yet.")
-        else:
-            st.plotly_chart(
-                px.bar(
-                    out_of_stock,
-                    x="source_name",
-                    y="out_of_stock_share",
-                    text="out_of_stock_share",
-                    color="out_of_stock_share",
-                    color_continuous_scale="Reds",
-                ),
-                use_container_width=True,
-            )
+        st.subheader("Market Outliers")
+        st.caption("Products priced materially below or above comparable market median.")
+        outlier_tabs = st.tabs(["Underpriced", "Overpriced"])
+        with outlier_tabs[0]:
+            st.dataframe(underpriced, use_container_width=True, hide_index=True)
+        with outlier_tabs[1]:
+            st.dataframe(overpriced, use_container_width=True, hide_index=True)
+
+    st.subheader("Out Of Stock Share")
+    if out_of_stock.empty:
+        st.caption("No availability data collected yet.")
+    else:
+        st.plotly_chart(
+            px.bar(
+                out_of_stock,
+                x="source_name",
+                y="out_of_stock_share",
+                text="out_of_stock_share",
+                color="out_of_stock_share",
+                color_continuous_scale="Reds",
+            ),
+            use_container_width=True,
+        )
 
 with movements_tab:
     left, right = st.columns(2)

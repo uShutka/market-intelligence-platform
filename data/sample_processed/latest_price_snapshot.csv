@@ -1,0 +1,4 @@
+source_name,name,category,price,currency,availability,market_position
+Marketplace B,NovaPhone X1 128GB,electronics,679.00,USD,true,below_market_median
+Competitor A,NovaPhone X1 128GB,electronics,735.00,USD,true,above_market_median
+Supplier CSV,Orbit Wireless Earbuds,accessories,82.00,USD,false,out_of_stock

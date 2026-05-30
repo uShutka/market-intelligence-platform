@@ -1,9 +1,9 @@
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 
-from app.db.models import CollectionRun, PriceHistory, Product, Source
-from app.services.analytics import AnalyticsService
-from app.services.normalization import normalize_product_name
+from market_intelligence.database.models import CollectionRun, PriceHistory, Product, Source
+from market_intelligence.services.analytics_service import AnalyticsService
+from market_intelligence.services.normalization import normalize_product_name
 
 
 def create_product(db_session, source, external_id, name, category, prices):
@@ -70,9 +70,13 @@ def test_analytics_returns_competitor_index_and_price_movements(db_session):
     competitor_index = analytics.competitor_price_index()
     drops = analytics.top_price_changes("drop")
     growth = analytics.top_price_changes("growth")
+    underpriced = analytics.market_outliers("underpriced")
+    overpriced = analytics.market_outliers("overpriced")
     collected = analytics.items_collected_by_day()
 
     assert competitor_index[0]["source_name"] == "Marketplace B"
     assert drops[0]["change_percent"] == -10.0
     assert growth[0]["change_percent"] == 10.0
+    assert underpriced[0]["source_name"] == "Marketplace B"
+    assert overpriced[0]["source_name"] == "Competitor A"
     assert collected[0]["items_collected"] == 1

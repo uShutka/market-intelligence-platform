@@ -7,9 +7,9 @@ os.environ["DATABASE_URL"] = "sqlite:///:memory:"
 os.environ["AUTO_CREATE_TABLES"] = "true"
 os.environ["SCHEDULER_ENABLED"] = "false"
 
-from app.db.models import Base
-from app.db.session import SessionLocal, engine, get_db
-from app.main import app
+from market_intelligence.database.models import Base
+from market_intelligence.database.session import SessionLocal, engine, get_db
+from market_intelligence.api.main import app
 
 
 @pytest.fixture(autouse=True)

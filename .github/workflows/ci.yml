@@ -28,4 +28,4 @@ jobs:
           DATABASE_URL: sqlite:///./ci.db
           AUTO_CREATE_TABLES: "true"
           SCHEDULER_ENABLED: "false"
-        run: pytest --cov=app --cov-report=term-missing
+        run: pytest --cov=market_intelligence --cov-report=term-missing

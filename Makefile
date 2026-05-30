@@ -4,10 +4,10 @@ install:
 	python -m pip install -e .
 
 test:
-	pytest --cov=app --cov-report=term-missing
+	pytest --cov=market_intelligence --cov-report=term-missing
 
 run-api:
-	uvicorn app.main:app --reload
+	uvicorn market_intelligence.api.main:app --reload
 
 run-dashboard:
 	streamlit run dashboard/streamlit_app.py

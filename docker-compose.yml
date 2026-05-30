@@ -30,7 +30,7 @@ services:
       CSV_SUPPLIER_PATH: data/supplier_prices.csv
       TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
       TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
-    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    command: uvicorn market_intelligence.api.main:app --host 0.0.0.0 --port 8000 --reload
     volumes:
       - .:/app
     ports:

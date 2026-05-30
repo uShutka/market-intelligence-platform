@@ -1,0 +1,12 @@
+[
+  {
+    "external_id": "comp-3001",
+    "name": "NovaPhone X1 128GB",
+    "category": "electronics",
+    "brand": "Nova",
+    "price": "735.00",
+    "currency": "USD",
+    "availability": true,
+    "url": "https://competitor-a.example/catalog/comp-3001"
+  }
+]

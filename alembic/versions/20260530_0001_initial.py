@@ -53,6 +53,24 @@ def upgrade() -> None:
     op.create_index(op.f("ix_products_source_id"), "products", ["source_id"], unique=False)
 
     op.create_table(
+        "raw_product_snapshots",
+        sa.Column("id", sa.Integer(), nullable=False),
+        sa.Column("source_id", sa.Integer(), nullable=False),
+        sa.Column("external_id", sa.String(length=120), nullable=True),
+        sa.Column("payload", sa.JSON(), nullable=False),
+        sa.Column("validation_status", sa.String(length=40), nullable=False),
+        sa.Column("validation_errors", sa.Text(), nullable=True),
+        sa.Column("collected_at", sa.DateTime(timezone=True), nullable=False),
+        sa.ForeignKeyConstraint(["source_id"], ["sources.id"]),
+        sa.PrimaryKeyConstraint("id"),
+    )
+    op.create_index(op.f("ix_raw_product_snapshots_collected_at"), "raw_product_snapshots", ["collected_at"], unique=False)
+    op.create_index(op.f("ix_raw_product_snapshots_external_id"), "raw_product_snapshots", ["external_id"], unique=False)
+    op.create_index(op.f("ix_raw_product_snapshots_id"), "raw_product_snapshots", ["id"], unique=False)
+    op.create_index(op.f("ix_raw_product_snapshots_source_id"), "raw_product_snapshots", ["source_id"], unique=False)
+    op.create_index(op.f("ix_raw_product_snapshots_validation_status"), "raw_product_snapshots", ["validation_status"], unique=False)
+
+    op.create_table(
         "collection_runs",
         sa.Column("id", sa.Integer(), nullable=False),
         sa.Column("source_id", sa.Integer(), nullable=False),
@@ -118,6 +136,12 @@ def downgrade() -> None:
     op.drop_index(op.f("ix_collection_runs_source_id"), table_name="collection_runs")
     op.drop_index(op.f("ix_collection_runs_id"), table_name="collection_runs")
     op.drop_table("collection_runs")
+    op.drop_index(op.f("ix_raw_product_snapshots_validation_status"), table_name="raw_product_snapshots")
+    op.drop_index(op.f("ix_raw_product_snapshots_source_id"), table_name="raw_product_snapshots")
+    op.drop_index(op.f("ix_raw_product_snapshots_id"), table_name="raw_product_snapshots")
+    op.drop_index(op.f("ix_raw_product_snapshots_external_id"), table_name="raw_product_snapshots")
+    op.drop_index(op.f("ix_raw_product_snapshots_collected_at"), table_name="raw_product_snapshots")
+    op.drop_table("raw_product_snapshots")
     op.drop_index(op.f("ix_products_source_id"), table_name="products")
     op.drop_index(op.f("ix_products_normalized_name"), table_name="products")
     op.drop_index(op.f("ix_products_id"), table_name="products")
