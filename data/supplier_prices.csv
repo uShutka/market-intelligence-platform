@@ -1,0 +1,5 @@
+external_id,name,category,brand,price,currency,availability,url
+sup-4001,NovaPhone X1 128GB,electronics,Nova,650.00,USD,true,https://supplier.example/products/sup-4001
+sup-4002,Orbit Wireless Earbuds,accessories,Orbit,82.00,USD,false,https://supplier.example/products/sup-4002
+sup-4003,CarryPro Laptop Sleeve,accessories,CarryPro,35.00,USD,true,https://supplier.example/products/sup-4003
+sup-4004,AeroBook Pro 14,electronics,Aero,1325.00,USD,true,https://supplier.example/products/sup-4004
